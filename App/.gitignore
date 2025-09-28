@@ -60,3 +60,4 @@ config.py
 *.bak
 # Machine Learning Model Files
 *.pt
+.vercel
