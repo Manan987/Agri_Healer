@@ -1,0 +1,413 @@
+{% extends 'base.html' %}
+{% block pagetitle %}
+Analytics Dashboard - Crop Health Insights
+{% endblock pagetitle %}
+
+{% block body %}
+
+<!-- Dashboard Hero Section -->
+<section class="py-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold mb-3">
+                    <i class="fas fa-chart-line"></i> Analytics Dashboard
+                </h1>
+                <p class="lead">Comprehensive insights into crop health trends and disease patterns</p>
+            </div>
+            <div class="col-lg-4 text-end">
+                <div class="d-flex gap-2 justify-content-end">
+                    <button class="btn btn-light" onclick="exportData()">
+                        <i class="fas fa-download"></i> Export Data
+                    </button>
+                    <button class="btn btn-outline-light" onclick="refreshData()">
+                        <i class="fas fa-sync"></i> Refresh
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Key Metrics Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="feature-card text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-microscope" style="font-size: 48px; color: #667eea;"></i>
+                    </div>
+                    <h3 class="fw-bold text-primary">1,247</h3>
+                    <p class="text-muted">Total Analyses</p>
+                    <small class="text-success"><i class="fas fa-arrow-up"></i> +12% this month</small>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="feature-card text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-leaf" style="font-size: 48px; color: #28a745;"></i>
+                    </div>
+                    <h3 class="fw-bold text-success">892</h3>
+                    <p class="text-muted">Healthy Plants</p>
+                    <small class="text-success"><i class="fas fa-arrow-up"></i> +8% this month</small>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="feature-card text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-exclamation-triangle" style="font-size: 48px; color: #ffc107;"></i>
+                    </div>
+                    <h3 class="fw-bold text-warning">355</h3>
+                    <p class="text-muted">Diseases Detected</p>
+                    <small class="text-danger"><i class="fas fa-arrow-down"></i> -5% this month</small>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="feature-card text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-percentage" style="font-size: 48px; color: #17a2b8;"></i>
+                    </div>
+                    <h3 class="fw-bold text-info">95.2%</h3>
+                    <p class="text-muted">Accuracy Rate</p>
+                    <small class="text-success"><i class="fas fa-arrow-up"></i> +0.3% this month</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="row mb-5">
+            <!-- Disease Trends Over Time -->
+            <div class="col-lg-8 mb-4">
+                <div class="feature-card">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="fw-bold"><i class="fas fa-chart-area"></i> Disease Trends Over Time</h4>
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-outline-primary btn-sm active" onclick="updateChart('month')">Month</button>
+                            <button type="button" class="btn btn-outline-primary btn-sm" onclick="updateChart('quarter')">Quarter</button>
+                            <button type="button" class="btn btn-outline-primary btn-sm" onclick="updateChart('year')">Year</button>
+                        </div>
+                    </div>
+                    <div style="height: 400px;">
+                        <canvas id="trendsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Disease Distribution -->
+            <div class="col-lg-4 mb-4">
+                <div class="feature-card">
+                    <h4 class="fw-bold mb-4"><i class="fas fa-chart-pie"></i> Disease Distribution</h4>
+                    <div style="height: 400px;">
+                        <canvas id="distributionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Crop Health Stats -->
+        <div class="row mb-5">
+            <div class="col-lg-6 mb-4">
+                <div class="feature-card">
+                    <h4 class="fw-bold mb-4"><i class="fas fa-seedling"></i> Crop Health by Type</h4>
+                    <div style="height: 300px;">
+                        <canvas id="cropHealthChart"></canvas>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6 mb-4">
+                <div class="feature-card">
+                    <h4 class="fw-bold mb-4"><i class="fas fa-calendar-alt"></i> Monthly Analysis Volume</h4>
+                    <div style="height: 300px;">
+                        <canvas id="volumeChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Diseases and Preventive Measures -->
+        <div class="row">
+            <div class="col-lg-6 mb-4">
+                <div class="feature-card">
+                    <h4 class="fw-bold mb-4"><i class="fas fa-virus"></i> Most Common Diseases</h4>
+                    <div class="disease-list">
+                        <div class="d-flex justify-content-between align-items-center mb-3 p-3 bg-light rounded">
+                            <div>
+                                <h6 class="fw-bold mb-1">Tomato Early Blight</h6>
+                                <small class="text-muted">Affects tomato plants</small>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-danger">23%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-3 p-3 bg-light rounded">
+                            <div>
+                                <h6 class="fw-bold mb-1">Apple Scab</h6>
+                                <small class="text-muted">Common in apple trees</small>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-warning">18%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-3 p-3 bg-light rounded">
+                            <div>
+                                <h6 class="fw-bold mb-1">Corn Rust</h6>
+                                <small class="text-muted">Affects corn crops</small>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-warning">15%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center mb-3 p-3 bg-light rounded">
+                            <div>
+                                <h6 class="fw-bold mb-1">Grape Black Rot</h6>
+                                <small class="text-muted">Common in vineyards</small>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-info">12%</span>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-between align-items-center p-3 bg-light rounded">
+                            <div>
+                                <h6 class="fw-bold mb-1">Potato Late Blight</h6>
+                                <small class="text-muted">Serious potato disease</small>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-info">10%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-6 mb-4">
+                <div class="feature-card">
+                    <h4 class="fw-bold mb-4"><i class="fas fa-shield-alt"></i> Preventive Recommendations</h4>
+                    
+                    <div class="recommendation-item mb-4">
+                        <div class="d-flex align-items-start">
+                            <div class="rounded-circle bg-success text-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px; min-width: 40px;">
+                                <i class="fas fa-tint"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold">Proper Irrigation</h6>
+                                <p class="text-muted small mb-0">Avoid overhead watering to reduce fungal diseases. Use drip irrigation when possible.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recommendation-item mb-4">
+                        <div class="d-flex align-items-start">
+                            <div class="rounded-circle bg-info text-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px; min-width: 40px;">
+                                <i class="fas fa-wind"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold">Air Circulation</h6>
+                                <p class="text-muted small mb-0">Ensure proper spacing between plants to improve air flow and reduce humidity.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recommendation-item mb-4">
+                        <div class="d-flex align-items-start">
+                            <div class="rounded-circle bg-warning text-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px; min-width: 40px;">
+                                <i class="fas fa-recycle"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold">Crop Rotation</h6>
+                                <p class="text-muted small mb-0">Rotate crops annually to break disease cycles and improve soil health.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recommendation-item mb-4">
+                        <div class="d-flex align-items-start">
+                            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px; min-width: 40px;">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold">Regular Monitoring</h6>
+                                <p class="text-muted small mb-0">Inspect plants weekly for early signs of disease and take immediate action.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mt-4">
+                        <a href="/index" class="btn btn-primary-custom">
+                            <i class="fas fa-camera"></i> Analyze Your Plants
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Chart.js Library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Disease Trends Chart
+    const trendsCtx = document.getElementById('trendsChart').getContext('2d');
+    const trendsChart = new Chart(trendsCtx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            datasets: [{
+                label: 'Healthy Plants',
+                data: [65, 70, 75, 80, 85, 82, 78, 75, 80, 85, 88, 90],
+                borderColor: '#28a745',
+                backgroundColor: 'rgba(40, 167, 69, 0.1)',
+                tension: 0.4,
+                fill: true
+            }, {
+                label: 'Diseased Plants',
+                data: [35, 30, 25, 20, 15, 18, 22, 25, 20, 15, 12, 10],
+                borderColor: '#dc3545',
+                backgroundColor: 'rgba(220, 53, 69, 0.1)',
+                tension: 0.4,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top'
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    });
+
+    // Disease Distribution Chart
+    const distributionCtx = document.getElementById('distributionChart').getContext('2d');
+    const distributionChart = new Chart(distributionCtx, {
+        type: 'doughnut',
+        data: {
+            labels: ['Tomato Diseases', 'Apple Diseases', 'Corn Diseases', 'Grape Diseases', 'Other'],
+            datasets: [{
+                data: [30, 25, 20, 15, 10],
+                backgroundColor: [
+                    '#ff6384',
+                    '#36a2eb',
+                    '#ffce56',
+                    '#4bc0c0',
+                    '#9966ff'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    });
+
+    // Crop Health Chart
+    const cropHealthCtx = document.getElementById('cropHealthChart').getContext('2d');
+    const cropHealthChart = new Chart(cropHealthCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Tomato', 'Apple', 'Corn', 'Grape', 'Potato', 'Pepper'],
+            datasets: [{
+                label: 'Health Score (%)',
+                data: [85, 90, 78, 82, 88, 92],
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.8)',
+                    'rgba(54, 162, 235, 0.8)',
+                    'rgba(255, 206, 86, 0.8)',
+                    'rgba(75, 192, 192, 0.8)',
+                    'rgba(153, 102, 255, 0.8)',
+                    'rgba(255, 159, 64, 0.8)'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    });
+
+    // Volume Chart
+    const volumeCtx = document.getElementById('volumeChart').getContext('2d');
+    const volumeChart = new Chart(volumeCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            datasets: [{
+                label: 'Analyses Performed',
+                data: [85, 92, 108, 125, 140, 155, 168, 145, 132, 118, 105, 95],
+                backgroundColor: 'rgba(102, 126, 234, 0.8)'
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
+});
+
+// Dashboard Functions
+function updateChart(period) {
+    // Update chart based on selected period
+    console.log('Updating chart for period:', period);
+    // In a real application, this would fetch new data and update the chart
+}
+
+function exportData() {
+    // Export dashboard data
+    const data = {
+        totalAnalyses: 1247,
+        healthyPlants: 892,
+        diseasesDetected: 355,
+        accuracyRate: 95.2,
+        exportDate: new Date().toISOString()
+    };
+    
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'agri_healer_dashboard_data.json';
+    a.click();
+    window.URL.revokeObjectURL(url);
+}
+
+function refreshData() {
+    // Refresh dashboard data
+    location.reload();
+}
+</script>
+
+{% endblock body %}

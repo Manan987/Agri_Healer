@@ -1,0 +1,359 @@
+{% extends 'base.html' %}
+{% block pagetitle %}
+AI Chat Assistant - Agricultural Support
+{% endblock pagetitle %}
+
+{% block body %}
+
+<!-- Chat Hero Section -->
+<section class="py-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold mb-3">
+                    <i class="fas fa-comments"></i> AI Chat Assistant
+                </h1>
+                <p class="lead">Get instant agricultural advice and plant disease support from our AI-powered assistant</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Chat Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="feature-card">
+                    <div class="chat-container" style="height: 600px; display: flex; flex-direction: column;">
+                        <!-- Chat Header -->
+                        <div class="chat-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 25px; border-radius: 15px 15px 0 0; position: relative; overflow: hidden;">
+                            <div class="position-absolute" style="top: -50px; right: -50px; width: 100px; height: 100px; background: rgba(255,255,255,0.1); border-radius: 50%; animation: float 3s ease-in-out infinite;"></div>
+                            <div class="position-absolute" style="bottom: -30px; left: -30px; width: 60px; height: 60px; background: rgba(255,255,255,0.1); border-radius: 50%; animation: float 4s ease-in-out infinite reverse;"></div>
+                            <div class="text-center position-relative">
+                                <div class="mb-3">
+                                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle" style="width: 80px; height: 80px; background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.3);">
+                                        <i class="fas fa-robot" style="font-size: 32px;"></i>
+                                    </div>
+                                </div>
+                                <h3 class="mb-2 fw-bold">AGRI_HEALER Assistant</h3>
+                                <p class="mb-2 opacity-90">Your AI-powered agricultural expert</p>
+                                <div class="d-flex justify-content-center gap-3 mb-2">
+                                    <span class="badge bg-light text-dark px-3 py-2"><i class="fas fa-leaf me-1"></i>Plant Analysis</span>
+                                    <span class="badge bg-light text-dark px-3 py-2"><i class="fas fa-microscope me-1"></i>Disease Detection</span>
+                                    <span class="badge bg-light text-dark px-3 py-2"><i class="fas fa-seedling me-1"></i>Crop Care</span>
+                                </div>
+                                <div class="online-status d-flex align-items-center justify-content-center">
+                                    <div class="status-dot me-2" style="width: 8px; height: 8px; background: #4ade80; border-radius: 50%; animation: pulse 2s infinite;"></div>
+                                    <small class="opacity-90">Online & Ready to Help</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Chat Messages -->
+                        <div id="chatMessages" style="flex: 1; overflow-y: auto; padding: 20px; background: #f8f9fa; max-height: 400px;">
+                            <div class="message bot-message mb-3" style="background: white; padding: 15px; border-radius: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                                <div class="d-flex align-items-start">
+                                    <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px; min-width: 40px;">
+                                        <i class="fas fa-robot"></i>
+                                    </div>
+                                    <div>
+                                        <strong>AGRI_HEALER Assistant</strong>
+                                        <p class="mb-0 mt-1">Hello! I'm your agricultural AI assistant. I can help you with:</p>
+                                        <ul class="mt-2 mb-0">
+                                            <li>Plant disease identification and treatment</li>
+                                            <li>Crop management advice</li>
+                                            <li>Fertilizer and supplement recommendations</li>
+                                            <li>General farming questions</li>
+                                        </ul>
+                                        <p class="mb-0 mt-2">How can I help you today?</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Chat Input -->
+                        <div class="chat-input" style="padding: 20px; background: white; border-radius: 0 0 15px 15px; border-top: 1px solid #eee;">
+                            <div class="mb-3">
+                                <input type="file" id="chatImageInput" accept="image/*" style="display: none;" onchange="handleChatImageUpload(event)">
+                                <button class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('chatImageInput').click()" title="Upload plant image">
+                                    <i class="fas fa-camera"></i> Add Image
+                                </button>
+                                <div id="chatImagePreview" style="display: none; margin-top: 10px;">
+                                    <img id="chatPreviewImage" style="max-width: 200px; max-height: 150px; border-radius: 10px; border: 2px solid #667eea;">
+                                    <button class="btn btn-sm btn-danger ms-2" onclick="removeChatImage()">
+                                        <i class="fas fa-times"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <input type="text" class="form-control form-control-lg" id="messageInput" placeholder="Type your agricultural question here..." style="border-radius: 25px 0 0 25px;">
+                                <button class="btn btn-primary-custom" onclick="sendChatMessage()" style="border-radius: 0 25px 25px 0; padding: 0 25px;">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                            <div class="mt-2 text-center">
+                                <small class="text-muted">Press Enter to send • Upload images for plant analysis • Powered by AI</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Questions Section -->
+<section class="py-5" style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-6 fw-bold text-dark">Quick Questions</h2>
+            <p class="lead text-muted">Click on any question to get started</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-6 mb-3">
+                <button class="btn btn-outline-primary w-100 text-start" onclick="askQuestion('How do I identify tomato blight?')">
+                    <i class="fas fa-question-circle me-2"></i>How do I identify tomato blight?
+                </button>
+            </div>
+            <div class="col-lg-6 mb-3">
+                <button class="btn btn-outline-primary w-100 text-start" onclick="askQuestion('What fertilizer is best for corn?')">
+                    <i class="fas fa-question-circle me-2"></i>What fertilizer is best for corn?
+                </button>
+            </div>
+            <div class="col-lg-6 mb-3">
+                <button class="btn btn-outline-primary w-100 text-start" onclick="askQuestion('How to prevent apple scab disease?')">
+                    <i class="fas fa-question-circle me-2"></i>How to prevent apple scab disease?
+                </button>
+            </div>
+            <div class="col-lg-6 mb-3">
+                <button class="btn btn-outline-primary w-100 text-start" onclick="askQuestion('Best practices for organic farming?')">
+                    <i class="fas fa-question-circle me-2"></i>Best practices for organic farming?
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+let currentChatImage = null;
+
+document.getElementById('messageInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') {
+        sendChatMessage();
+    }
+});
+
+function handleChatImageUpload(event) {
+    const file = event.target.files[0];
+    if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            currentChatImage = e.target.result;
+            document.getElementById('chatPreviewImage').src = currentChatImage;
+            document.getElementById('chatImagePreview').style.display = 'block';
+        };
+        reader.readAsDataURL(file);
+    }
+}
+
+function removeChatImage() {
+    currentChatImage = null;
+    document.getElementById('chatImagePreview').style.display = 'none';
+    document.getElementById('chatImageInput').value = '';
+}
+
+function askQuestion(question) {
+    document.getElementById('messageInput').value = question;
+    sendChatMessage();
+}
+
+function sendChatMessage() {
+    const input = document.getElementById('messageInput');
+    const message = input.value.trim();
+    
+    if (message === '' && !currentChatImage) return;
+    
+    // Add user message
+    if (message) addChatMessage(message, 'user');
+    if (currentChatImage) {
+        addChatImageMessage(currentChatImage, 'user');
+    }
+    
+    // Clear input and image
+    input.value = '';
+    const imageToSend = currentChatImage;
+    removeChatImage();
+    
+    // Show typing indicator
+    showTypingIndicator();
+    
+    // Send to API
+    fetch('/api/chat', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            message: message || 'Analyze this plant image',
+            image: imageToSend,
+            language: localStorage.getItem('agri_language') || 'en-US'
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        hideTypingIndicator();
+        if (data.error) {
+            addChatMessage('Sorry, I encountered an error: ' + data.error, 'bot');
+        } else {
+            addChatMessage(data.response, 'bot');
+        }
+    })
+    .catch(error => {
+        hideTypingIndicator();
+        addChatMessage('Sorry, I\'m having trouble connecting. Please try again.', 'bot');
+    });
+}
+
+function addChatMessage(message, sender) {
+    const messagesContainer = document.getElementById('chatMessages');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${sender}-message mb-3`;
+    
+    if (sender === 'user') {
+        messageDiv.innerHTML = `
+            <div class="d-flex align-items-start justify-content-end">
+                <div style="background: #667eea; color: white; padding: 15px; border-radius: 15px; max-width: 80%; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                    <strong>You</strong>
+                    <p class="mb-0 mt-1">${message}</p>
+                </div>
+                <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center ms-3" style="width: 40px; height: 40px; min-width: 40px;">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        `;
+    } else {
+        messageDiv.innerHTML = `
+            <div class="d-flex align-items-start">
+                <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px; min-width: 40px;">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div style="background: white; padding: 15px; border-radius: 15px; max-width: 80%; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                    <strong>AGRI_HEALER Assistant</strong>
+                    <p class="mb-0 mt-1">${message}</p>
+                </div>
+            </div>
+        `;
+    }
+    
+    messagesContainer.appendChild(messageDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+}
+
+function addChatImageMessage(imageSrc, sender) {
+    const messagesContainer = document.getElementById('chatMessages');
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${sender}-message mb-3`;
+    
+    if (sender === 'user') {
+        messageDiv.innerHTML = `
+            <div class="d-flex align-items-start justify-content-end">
+                <div style="background: #667eea; color: white; padding: 15px; border-radius: 15px; max-width: 80%; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                    <strong>You</strong>
+                    <div class="mt-2">
+                        <img src="${imageSrc}" style="max-width: 200px; max-height: 150px; border-radius: 10px; border: 2px solid white;" alt="Uploaded plant image">
+                    </div>
+                </div>
+                <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center ms-3" style="width: 40px; height: 40px; min-width: 40px;">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        `;
+    }
+    
+    messagesContainer.appendChild(messageDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+}
+
+function showTypingIndicator() {
+    const messagesContainer = document.getElementById('chatMessages');
+    const typingDiv = document.createElement('div');
+    typingDiv.id = 'typingIndicator';
+    typingDiv.className = 'message bot-message mb-3';
+    typingDiv.innerHTML = `
+        <div class="d-flex align-items-start">
+            <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center me-3" style="width: 40px; height: 40px; min-width: 40px;">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div style="background: white; padding: 15px; border-radius: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);">
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    `;
+    
+    messagesContainer.appendChild(typingDiv);
+    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+}
+
+function hideTypingIndicator() {
+    const typingIndicator = document.getElementById('typingIndicator');
+    if (typingIndicator) {
+        typingIndicator.remove();
+    }
+}
+</script>
+
+<style>
+.typing-dots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.typing-dots span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #667eea;
+    animation: typing 1.4s infinite ease-in-out;
+}
+
+.typing-dots span:nth-child(1) { animation-delay: -0.32s; }
+.typing-dots span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typing {
+    0%, 80%, 100% { transform: scale(0.8); opacity: 0.5; }
+    40% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+#chatMessages::-webkit-scrollbar {
+    width: 6px;
+}
+
+#chatMessages::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+#chatMessages::-webkit-scrollbar-thumb {
+    background: #667eea;
+    border-radius: 3px;
+}
+</style>
+
+{% endblock body %}

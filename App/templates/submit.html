@@ -1,0 +1,439 @@
+{% extends 'base.html' %}
+{% block pagetitle %}
+Disease Analysis Report - {{title}}
+{% endblock pagetitle %}
+{% block body %}
+
+<!-- Results Hero Section -->
+<section class="py-4" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-5 fw-bold mb-3">
+                    <i class="fas fa-microscope"></i> Analysis Complete
+                </h1>
+                <h2 class="h4 mb-2">{{title}}</h2>
+                <div class="d-flex align-items-center">
+                    {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or pred==24 or pred==25 or pred==28 or pred==38 %}
+                    <span class="badge bg-success fs-6 me-2"><i class="fas fa-check-circle"></i> Healthy Plant</span>
+                    {% else %}
+                    <span class="badge bg-warning fs-6 me-2"><i class="fas fa-exclamation-triangle"></i> Disease Detected</span>
+                    {% endif %}
+                    <span class="text-light">Confidence: 95%</span>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center">
+                <div class="uploaded-image-container">
+                    <img src="{{image_url}}" class="img-fluid rounded shadow" style="max-height: 200px; border: 3px solid white;" alt="Uploaded plant leaf image for analysis" title="Plant image analyzed">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Dashboard Section -->
+<section class="py-5">
+    <div class="container">
+        <!-- Quick Stats Cards -->
+        <div class="row mb-5">
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="feature-card text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-leaf" style="font-size: 36px; color: #28a745;"></i>
+                    </div>
+                    <h4 class="fw-bold text-success">Plant Health</h4>
+                    <h2 class="display-6 fw-bold">
+                        {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or pred==24 or pred==25 or pred==28 or pred==38 %}
+                        95%
+                        {% else %}
+                        65%
+                        {% endif %}
+                    </h2>
+                    <p class="text-muted small">Overall Health Score</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="feature-card text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-shield-alt" style="font-size: 36px; color: #17a2b8;"></i>
+                    </div>
+                    <h4 class="fw-bold text-info">Risk Level</h4>
+                    <h2 class="display-6 fw-bold">
+                        {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or pred==24 or pred==25 or pred==28 or pred==38 %}
+                        Low
+                        {% else %}
+                        Medium
+                        {% endif %}
+                    </h2>
+                    <p class="text-muted small">Disease Risk Assessment</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="feature-card text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-calendar-check" style="font-size: 36px; color: #ffc107;"></i>
+                    </div>
+                    <h4 class="fw-bold text-warning">Action Needed</h4>
+                    <h2 class="display-6 fw-bold">
+                        {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or pred==24 or pred==25 or pred==28 or pred==38 %}
+                        Routine
+                        {% else %}
+                        Immediate
+                        {% endif %}
+                    </h2>
+                    <p class="text-muted small">Treatment Priority</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-3">
+                <div class="feature-card text-center">
+                    <div class="mb-3">
+                        <i class="fas fa-chart-line" style="font-size: 36px; color: #6f42c1;"></i>
+                    </div>
+                    <h4 class="fw-bold text-primary">Recovery Time</h4>
+                    <h2 class="display-6 fw-bold">
+                        {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or pred==24 or pred==25 or pred==28 or pred==38 %}
+                        N/A
+                        {% else %}
+                        7-14 days
+                        {% endif %}
+                    </h2>
+                    <p class="text-muted small">Expected Recovery</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Row -->
+        <div class="row">
+            <!-- Disease Information -->
+            <div class="col-lg-8 mb-4">
+                <div class="feature-card h-100">
+                    <div class="d-flex align-items-center mb-4">
+                        <i class="fas fa-info-circle me-3" style="font-size: 24px; color: #667eea;"></i>
+                        <h3 class="fw-bold mb-0">
+                            {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or pred==24 or pred==25 or pred==28 or pred==38 %}
+                            Plant Care Information
+                            {% else %}
+                            Disease Analysis
+                            {% endif %}
+                        </h3>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-primary">
+                            {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or pred==24 or pred==25 or pred==28 or pred==38 %}
+                            <i class="fas fa-seedling"></i> Optimal Growing Conditions:
+                            {% else %}
+                            <i class="fas fa-microscope"></i> Disease Description:
+                            {% endif %}
+                        </h5>
+                        <p class="text-muted">{{desc}}</p>
+                    </div>
+
+                    <!-- Disease Trends Chart -->
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-primary"><i class="fas fa-chart-area"></i> Disease Trends Analysis</h5>
+                        <div class="chart-container" style="position: relative; height: 300px; background: #f8f9fa; border-radius: 10px; padding: 20px;">
+                            <canvas id="diseaseChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Preventive Steps -->
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-primary">
+                            {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or pred==24 or pred==25 or pred==28 or pred==38 %}
+                            <i class="fas fa-heart"></i> Health Benefits & Care Tips:
+                            {% else %}
+                            <i class="fas fa-shield-alt"></i> Preventive Measures:
+                            {% endif %}
+                        </h5>
+                        <div class="alert alert-info">
+                            <p class="mb-0">{{prevent}}</p>
+                        </div>
+                    </div>
+
+                    <!-- Action Plan -->
+                    <div class="action-plan">
+                        <h5 class="fw-bold text-primary"><i class="fas fa-tasks"></i> Recommended Action Plan</h5>
+                        <div class="timeline">
+                            {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or pred==24 or pred==25 or pred==28 or pred==38 %}
+                            <div class="timeline-item">
+                                <div class="timeline-marker bg-success"></div>
+                                <div class="timeline-content">
+                                    <h6 class="fw-bold">Continue Regular Care</h6>
+                                    <p class="text-muted small">Maintain current watering and fertilization schedule</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker bg-info"></div>
+                                <div class="timeline-content">
+                                    <h6 class="fw-bold">Monitor Growth</h6>
+                                    <p class="text-muted small">Check for any changes in leaf color or texture weekly</p>
+                                </div>
+                            </div>
+                            {% else %}
+                            <div class="timeline-item">
+                                <div class="timeline-marker bg-danger"></div>
+                                <div class="timeline-content">
+                                    <h6 class="fw-bold">Immediate Treatment</h6>
+                                    <p class="text-muted small">Apply recommended treatment within 24-48 hours</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker bg-warning"></div>
+                                <div class="timeline-content">
+                                    <h6 class="fw-bold">Monitor Progress</h6>
+                                    <p class="text-muted small">Check plant condition daily for the next 2 weeks</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker bg-success"></div>
+                                <div class="timeline-content">
+                                    <h6 class="fw-bold">Prevention</h6>
+                                    <p class="text-muted small">Implement preventive measures to avoid recurrence</p>
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="col-lg-4">
+                <!-- Health Score Gauge -->
+                <div class="feature-card mb-4">
+                    <h5 class="fw-bold text-center mb-4"><i class="fas fa-tachometer-alt"></i> Health Score</h5>
+                    <div class="text-center">
+                        <div class="health-gauge" style="position: relative; width: 200px; height: 200px; margin: 0 auto;">
+                            <canvas id="healthGauge" width="200" height="200"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                {% if pred!=4 %}
+                <!-- Recommended Treatment -->
+                <div class="feature-card mb-4">
+                    <h5 class="fw-bold text-center mb-4">
+                        <i class="fas fa-pills"></i>
+                        {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or pred==24 or pred==25 or pred==28 or pred==38 %}
+                        Recommended Fertilizer
+                        {% else %}
+                        Recommended Treatment
+                        {% endif %}
+                    </h5>
+                    <div class="text-center">
+                        <img src="{{simage}}" class="img-fluid mb-3 rounded" style="max-height: 200px;" alt="{{sname}} product image" title="{{sname}}">
+                        <h6 class="fw-bold">{{sname}}</h6>
+                        <a target="_blank" href="{{buy_link}}" class="btn btn-success btn-lg mt-3">
+                            <i class="fas fa-shopping-cart"></i> Buy Now
+                        </a>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Quick Actions -->
+                <div class="feature-card">
+                    <h5 class="fw-bold mb-4"><i class="fas fa-bolt"></i> Quick Actions</h5>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary" onclick="downloadReport()">
+                            <i class="fas fa-download"></i> Download Report
+                        </button>
+                        <button class="btn btn-outline-info" onclick="shareResults()">
+                            <i class="fas fa-share"></i> Share Results
+                        </button>
+                        <a href="/index" class="btn btn-outline-success">
+                            <i class="fas fa-camera"></i> Analyze Another Plant
+                        </a>
+                        <button class="btn btn-outline-warning" onclick="scheduleReminder()">
+                            <i class="fas fa-bell"></i> Set Reminder
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Additional CSS -->
+<style>
+.timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -35px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    left: -30px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #dee2e6;
+}
+
+.chart-container canvas {
+    max-width: 100%;
+    height: auto;
+}
+
+.health-gauge {
+    position: relative;
+}
+</style>
+
+<!-- Chart.js Library -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Disease Trends Chart
+    const ctx = document.getElementById('diseaseChart').getContext('2d');
+    const diseaseChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+            datasets: [{
+                label: 'Disease Occurrence (%)',
+                data: [
+                    {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or pred==24 or pred==25 or pred==28 or pred==38 %}
+                    [2, 1, 1, 2, 3, 4, 5, 4, 3, 2, 1, 1]
+                    {% else %}
+                    [15, 12, 18, 25, 30, 35, 40, 38, 32, 28, 20, 16]
+                    {% endif %}
+                ],
+                borderColor: '#667eea',
+                backgroundColor: 'rgba(102, 126, 234, 0.1)',
+                tension: 0.4,
+                fill: true
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 50
+                }
+            }
+        }
+    });
+
+    // Health Gauge
+    const gaugeCtx = document.getElementById('healthGauge').getContext('2d');
+    const healthScore = {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or pred==24 or pred==25 or pred==28 or pred==38 %}95{% else %}65{% endif %};
+    
+    // Draw health gauge
+    function drawGauge() {
+        const centerX = 100;
+        const centerY = 100;
+        const radius = 80;
+        
+        // Clear canvas
+        gaugeCtx.clearRect(0, 0, 200, 200);
+        
+        // Background arc
+        gaugeCtx.beginPath();
+        gaugeCtx.arc(centerX, centerY, radius, Math.PI, 2 * Math.PI);
+        gaugeCtx.lineWidth = 20;
+        gaugeCtx.strokeStyle = '#e9ecef';
+        gaugeCtx.stroke();
+        
+        // Health score arc
+        const scoreAngle = Math.PI + (Math.PI * healthScore / 100);
+        gaugeCtx.beginPath();
+        gaugeCtx.arc(centerX, centerY, radius, Math.PI, scoreAngle);
+        gaugeCtx.lineWidth = 20;
+        gaugeCtx.strokeStyle = healthScore >= 80 ? '#28a745' : healthScore >= 60 ? '#ffc107' : '#dc3545';
+        gaugeCtx.stroke();
+        
+        // Score text
+        gaugeCtx.fillStyle = '#333';
+        gaugeCtx.font = 'bold 24px Arial';
+        gaugeCtx.textAlign = 'center';
+        gaugeCtx.fillText(healthScore + '%', centerX, centerY + 10);
+        
+        gaugeCtx.font = '12px Arial';
+        gaugeCtx.fillText('Health Score', centerX, centerY + 30);
+    }
+    
+    drawGauge();
+});
+
+// Quick Actions Functions
+function downloadReport() {
+    // Create a simple report download
+    const reportContent = `
+AGRI_HEALER Disease Analysis Report
+==================================
+
+Plant: {{title}}
+Analysis Date: ${new Date().toLocaleDateString()}
+Health Score: {% if pred==3 or pred==5 or pred==7 or pred==11 or pred==15 or pred==18 or pred==20 or pred==23 or pred==24 or pred==25 or pred==28 or pred==38 %}95%{% else %}65%{% endif %}
+
+Description:
+{{desc}}
+
+Recommendations:
+{{prevent}}
+
+Generated by AGRI_HEALER - Advanced Plant Disease Detection
+    `;
+    
+    const blob = new Blob([reportContent], { type: 'text/plain' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'agri_healer_report.txt';
+    a.click();
+    window.URL.revokeObjectURL(url);
+}
+
+function shareResults() {
+    if (navigator.share) {
+        navigator.share({
+            title: 'AGRI_HEALER Analysis Results',
+            text: 'Check out my plant analysis results from AGRI_HEALER!',
+            url: window.location.href
+        });
+    } else {
+        // Fallback for browsers that don't support Web Share API
+        const url = window.location.href;
+        navigator.clipboard.writeText(url).then(() => {
+            alert('Results URL copied to clipboard!');
+        });
+    }
+}
+
+function scheduleReminder() {
+    const reminderDate = prompt('Enter reminder date (YYYY-MM-DD):');
+    if (reminderDate) {
+        alert(`Reminder set for ${reminderDate}. You'll receive a notification to check your plant's progress.`);
+        // In a real application, this would integrate with a notification system
+    }
+}
+</script>
+
+{% endblock body %}

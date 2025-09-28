@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;400;600;700&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/ionicons/2.0.1/css/ionicons.min.css">
+    
+    <link rel = "stylesheet" href = "https://cdnjs.cloudflare.com/ajax/libs/bttn.css/0.2.4/bttn.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+    <title>AGRI_HEALER - {% block pagetitle %}Plant Disease Detection{% endblock pagetitle %}</title>
+    <style>
+        .bg {
+
+            background-image: url("images/background.jpeg");
+
+            height: 100%;
+
+            /* Center and scale the image nicely */
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        .file-upload input[type='file'] {
+            display: none;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+        }
+        
+        .hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 100px 0;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            margin-bottom: 30px;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .btn-primary-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 25px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .rounded-lg {
+            border-radius: 1rem;
+        }
+
+        .custom-file-label.rounded-pill {
+            border-radius: 50rem;
+        }
+
+        .custom-file-label.rounded-pill::after {
+            border-radius: 0 50rem 50rem 0;
+        }
+
+        label {
+        
+            background-color: rgb(2, 46, 15);
+            color: white;
+            padding: 0.5rem;
+            font-family: sans-serif;
+            border-radius: 0.3rem;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+
+        #file-chosen {
+            margin-left: 0.3rem;
+            font-family: sans-serif;
+        }
+
+        .footer-basic {
+            margin-top: 10%;
+            padding: 40px 0;
+            background: linear-gradient(135deg, #2E8B57, #228B22);
+            color: #f1f3f5;
+        }
+        
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        @media (max-width: 768px) {
+            .chatbot-container {
+                right: 10px;
+                bottom: 10px;
+            }
+        }
+        
+        .chatbot-toggle {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+        }
+        
+        .chatbot-window {
+            display: none;
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: min(450px, calc(100vw - 40px));
+            height: min(600px, calc(100vh - 120px));
+            max-width: 450px;
+            max-height: 600px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        @media (max-width: 768px) {
+            .chatbot-window {
+                width: calc(100vw - 20px);
+                height: calc(100vh - 100px);
+                right: 10px;
+                bottom: 80px;
+                max-width: none;
+            }
+        }
+        
+        .chatbot-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .chatbot-messages::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 3px;
+        }
+        
+        .chatbot-messages::-webkit-scrollbar-thumb {
+            background: #667eea;
+            border-radius: 3px;
+        }
+        
+        .chatbot-messages::-webkit-scrollbar-thumb:hover {
+            background: #5a6fd8;
+        }
+
+     
+    </style>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background: linear-gradient(135deg, #2E8B57, #228B22); box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+        <div class="container">
+            <a class="navbar-brand" href="/" style="font-size: 24px;font-weight: 700;color: white;">
+                <i class="fas fa-leaf" style="margin-right: 10px; color: #90EE90;"></i>AGRI_HEALER
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold" href="/"><i class="fas fa-home"></i> Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold" href="./index"><i class="fas fa-robot"></i> AI Engine</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold" href="./dashboard"><i class="fas fa-chart-line"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold" href="./market"><i class="fas fa-shopping-cart"></i> Supplements</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold" href="./about"><i class="fas fa-info-circle"></i> About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold" href="./chat"><i class="fas fa-comments"></i> Chat</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link text-white fw-bold" href="./contact"><i class="fas fa-envelope"></i> Contact Us</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    {% block body %}
+
+    {% endblock body %}
+    <div class="footer-basic">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="fw-bold text-white mb-3">
+                        <i class="fas fa-leaf me-2"></i>AGRI_HEALER
+                    </h5>
+                    <p class="text-light">Advanced AI-powered plant disease detection for sustainable agriculture and food security.</p>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold text-white mb-3">Quick Links</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="/" class="text-light text-decoration-none">Home</a></li>
+                        <li><a href="./index" class="text-light text-decoration-none">AI Engine</a></li>
+                        <li><a href="./dashboard" class="text-light text-decoration-none">Dashboard</a></li>
+                        <li><a href="./about" class="text-light text-decoration-none">About</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6 mb-4">
+                    <h6 class="fw-bold text-white mb-3">Services</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="./market" class="text-light text-decoration-none">Supplements</a></li>
+                        <li><a href="./contact" class="text-light text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <h6 class="fw-bold text-white mb-3">Contact Info</h6>
+                    <p class="text-light mb-2"><i class="fas fa-envelope me-2"></i>info@agrihealer.com</p>
+                    <p class="text-light mb-2"><i class="fas fa-phone me-2"></i>+91-XXXX-XXXX-XX</p>
+                    <div class="mt-3">
+                        <a href="#" class="text-light me-3"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-light me-3"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#" class="text-light"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="text-light">
+            <div class="text-center">
+                <p class="text-light mb-0">&copy; 2024 AGRI_HEALER. All rights reserved. | Healing Agriculture with AI</p>
+            </div>
+        </div>
+    </div>
+    <!-- Chatbot and Voice Assistant -->
+    <div class="chatbot-container">
+        <button class="chatbot-toggle" onclick="toggleChatbot()">
+            <i class="fas fa-comments"></i>
+        </button>
+        <div class="chatbot-window" id="chatbotWindow">
+            <div class="chatbot-header" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 15px; text-align: center;">
+                <h6><i class="fas fa-robot"></i> AGRI_HEALER Assistant</h6>
+                <div class="d-flex justify-content-center gap-2 mt-2">
+                    <select id="languageSelect" class="form-select form-select-sm" style="width: auto; font-size: 12px;" onchange="changeLanguage(this.value)">
+                        <option value="en-US">English</option>
+                        <option value="hi-IN">हिंदी</option>
+                        <option value="bn-IN">বাংলা</option>
+                        <option value="te-IN">తెలుగు</option>
+                        <option value="mr-IN">मराठी</option>
+                        <option value="ta-IN">தமிழ்</option>
+                        <option value="gu-IN">ગુજરાતી</option>
+                        <option value="kn-IN">ಕನ್ನಡ</option>
+                        <option value="ml-IN">മലയാളം</option>
+                        <option value="pa-IN">ਪੰਜਾਬੀ</option>
+                    </select>
+                    <button onclick="toggleVoice()" class="btn btn-sm btn-light" title="Toggle voice input" aria-label="Toggle voice input">
+                        <i class="fas fa-microphone" id="voiceIcon"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="chatbot-messages" id="chatMessages" style="height: calc(100% - 140px); overflow-y: scroll; padding: 15px; scrollbar-width: thin;">
+                <div class="message bot-message" style="background: #f1f3f4; padding: 10px; border-radius: 10px; margin-bottom: 10px;">
+                    Hello! I'm your AGRI_HEALER assistant. How can I help you with plant disease detection today?
+                </div>
+            </div>
+            <div class="chatbot-input" style="padding: 15px; border-top: 1px solid #eee;">
+                <div class="mb-2">
+                    <input type="file" id="imageInput" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+                    <button class="btn btn-outline-secondary btn-sm" onclick="document.getElementById('imageInput').click()" title="Upload image">
+                        <i class="fas fa-camera"></i> Add Image
+                    </button>
+                    <div id="imagePreview" style="display: none; margin-top: 10px;">
+                        <img id="previewImage" style="max-width: 100%; max-height: 100px; border-radius: 5px;">
+                        <button class="btn btn-sm btn-danger" onclick="removeImage()" style="margin-left: 5px;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <input type="text" class="form-control" id="chatInput" placeholder="Type your message..." onkeypress="handleChatKeyPress(event)">
+                    <button class="btn btn-primary" onclick="sendMessage()" title="Send message" aria-label="Send message">
+                        <i class="fas fa-paper-plane"></i>
+                        <span class="sr-only">Send</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        let isListening = false;
+        let recognition;
+        
+        // Initialize speech recognition with language support
+        if ('webkitSpeechRecognition' in window) {
+            recognition = new webkitSpeechRecognition();
+            recognition.continuous = false;
+            recognition.interimResults = false;
+            recognition.lang = getCurrentLanguage();
+            
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript;
+                document.getElementById('chatInput').value = transcript;
+                sendMessage();
+            };
+            
+            recognition.onend = function() {
+                isListening = false;
+                document.getElementById('voiceIcon').className = 'fas fa-microphone';
+            };
+        }
+        
+        function toggleChatbot() {
+            const chatWindow = document.getElementById('chatbotWindow');
+            chatWindow.style.display = chatWindow.style.display === 'none' || chatWindow.style.display === '' ? 'block' : 'none';
+        }
+        
+        function toggleVoice() {
+            if (!recognition) {
+                alert('Speech recognition not supported in this browser');
+                return;
+            }
+            
+            if (isListening) {
+                recognition.stop();
+                isListening = false;
+                document.getElementById('voiceIcon').className = 'fas fa-microphone';
+            } else {
+                recognition.start();
+                isListening = true;
+                document.getElementById('voiceIcon').className = 'fas fa-microphone-slash';
+            }
+        }
+        
+        function handleChatKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+        
+        let currentImage = null;
+        
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    currentImage = e.target.result;
+                    document.getElementById('previewImage').src = currentImage;
+                    document.getElementById('imagePreview').style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function removeImage() {
+            currentImage = null;
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('imageInput').value = '';
+        }
+        
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (message === '' && !currentImage) return;
+            
+            // Add user message
+            if (message) addMessage(message, 'user');
+            if (currentImage) {
+                addImageMessage(currentImage, 'user');
+            }
+            
+            // Send to Gemini API
+            fetch('/api/chat', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    message: message || 'Analyze this plant image',
+                    image: currentImage
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    addMessage('Sorry, I encountered an error: ' + data.error, 'bot');
+                } else {
+                    addMessage(data.response, 'bot');
+                    
+                    // Text to speech with language support
+                    if ('speechSynthesis' in window) {
+                        const utterance = new SpeechSynthesisUtterance(data.response);
+                        utterance.lang = getCurrentLanguage();
+                        utterance.rate = 0.8;
+                        speechSynthesis.speak(utterance);
+                    }
+                }
+            })
+            .catch(error => {
+                addMessage('Sorry, I\'m having trouble connecting. Please try again.', 'bot');
+            });
+            
+            // Clear input and image
+            input.value = '';
+            removeImage();
+        }
+        
+        function addImageMessage(imageSrc, sender) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            const img = document.createElement('img');
+            img.src = imageSrc;
+            img.style.cssText = 'max-width: 150px; max-height: 150px; border-radius: 10px; margin: 5px;';
+            
+            if (sender === 'user') {
+                messageDiv.style.cssText = 'background: #667eea; color: white; padding: 10px; border-radius: 10px; margin-bottom: 10px; margin-left: 50px; text-align: right;';
+            } else {
+                messageDiv.style.cssText = 'background: #f1f3f4; padding: 10px; border-radius: 10px; margin-bottom: 10px; margin-right: 50px;';
+            }
+            
+            messageDiv.appendChild(img);
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+        
+        function addMessage(message, sender) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}-message`;
+            
+            if (sender === 'user') {
+                messageDiv.style.cssText = 'background: #667eea; color: white; padding: 10px; border-radius: 10px; margin-bottom: 10px; margin-left: 50px; text-align: right;';
+            } else {
+                messageDiv.style.cssText = 'background: #f1f3f4; padding: 10px; border-radius: 10px; margin-bottom: 10px; margin-right: 50px;';
+            }
+            
+            messageDiv.textContent = message;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+        
+        // Language detection and support
+        function getCurrentLanguage() {
+            const userLang = navigator.language || navigator.userLanguage;
+            const supportedLangs = {
+                'hi': 'hi-IN',    // Hindi
+                'bn': 'bn-IN',    // Bengali
+                'te': 'te-IN',    // Telugu
+                'mr': 'mr-IN',    // Marathi
+                'ta': 'ta-IN',    // Tamil
+                'gu': 'gu-IN',    // Gujarati
+                'kn': 'kn-IN',    // Kannada
+                'ml': 'ml-IN',    // Malayalam
+                'pa': 'pa-IN',    // Punjabi
+                'or': 'or-IN',    // Odia
+                'as': 'as-IN',    // Assamese
+                'ur': 'ur-IN',    // Urdu
+                'en': 'en-US'     // English (default)
+            };
+            
+            const langCode = userLang.split('-')[0];
+            return supportedLangs[langCode] || 'en-US';
+        }
+        
+        function setLanguage(langCode) {
+            localStorage.setItem('agri_language', langCode);
+            if (recognition) {
+                recognition.lang = langCode;
+            }
+        }
+        
+        function getStoredLanguage() {
+            return localStorage.getItem('agri_language') || getCurrentLanguage();
+        }
+        
+        function changeLanguage(langCode) {
+            setLanguage(langCode);
+            const currentLang = langCode.split('-')[0];
+            
+            // Update placeholder text based on language
+            const placeholders = {
+                'en': 'Type your message...',
+                'hi': 'अपना संदेश टाइप करें...',
+                'bn': 'আপনার বার্তা টাইপ করুন...',
+                'te': 'మీ సందేశం టైప్ చేయండి...',
+                'mr': 'तुमचा संदेश टाइप करा...',
+                'ta': 'உங்கள் செய்தியை டைப் செய்யவும்...',
+                'gu': 'તમારો સંદેશ ટાઇપ કરો...',
+                'kn': 'ನಿம್ம ಸಂದೇಶ ಟೈಪ್ மாಡಿ...',
+                'ml': 'നിങ്ങളുടെ സന്ദേശം ടൈപ്പ് ചെയ്യുക...',
+                'pa': 'ਆਪਣਾ ਸੰਦੇਸ਼ ਟਾਈਪ ਕਰੋ...'
+            };
+            
+            document.getElementById('chatInput').placeholder = placeholders[currentLang] || placeholders['en'];
+        }
+        
+        function getBotResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            if (lowerMessage.includes('disease') || lowerMessage.includes('plant')) {
+                return 'I can help you detect plant diseases! Please upload an image of the affected plant leaf using our AI Engine.';
+            } else if (lowerMessage.includes('how') || lowerMessage.includes('use')) {
+                return 'To use AGRI_HEALER: 1) Go to AI Engine, 2) Upload a clear image of the plant leaf, 3) Get instant disease detection and treatment recommendations!';
+            } else if (lowerMessage.includes('hello') || lowerMessage.includes('hi')) {
+                return 'Hello! Welcome to AGRI_HEALER. I\'m here to help you with plant disease detection and agricultural solutions.';
+            } else if (lowerMessage.includes('contact') || lowerMessage.includes('founder')) {
+                return 'You can contact our founders Akshit Sharma and Lalima through the Contact Us page for any queries or suggestions.';
+            } else {
+                return 'I\'m here to help with plant disease detection. You can ask me about how to use the system, plant diseases, or contact information.';
+            }
+        }
+        
+        // Initialize language on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const storedLang = getStoredLanguage();
+            document.getElementById('languageSelect').value = storedLang;
+            changeLanguage(storedLang);
+        });
+    </script>
+</body>
+
+</html>

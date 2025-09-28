@@ -1,0 +1,394 @@
+{% extends 'base.html' %}
+{% block pagetitle %}
+AI Engine - Plant Disease Detection
+{% endblock pagetitle %}
+
+{% block body %}
+
+<!-- AI Engine Hero Section -->
+<section class="py-5" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; position: relative; overflow: hidden;">
+    <!-- Animated Background Elements -->
+    <div class="position-absolute" style="top: -100px; right: -100px; width: 200px; height: 200px; background: rgba(255,255,255,0.1); border-radius: 50%; animation: float 6s ease-in-out infinite;"></div>
+    <div class="position-absolute" style="bottom: -80px; left: -80px; width: 160px; height: 160px; background: rgba(255,255,255,0.1); border-radius: 50%; animation: float 8s ease-in-out infinite reverse;"></div>
+    <div class="position-absolute" style="top: 50%; left: 10%; width: 80px; height: 80px; background: rgba(255,255,255,0.05); border-radius: 50%; animation: float 4s ease-in-out infinite;"></div>
+    
+    <div class="container position-relative">
+        <div class="row text-center">
+            <div class="col-lg-10 mx-auto">
+                <!-- Main Icon with Glassmorphism Effect -->
+                <div class="mb-4">
+                    <div class="d-inline-flex align-items-center justify-content-center rounded-circle mx-auto" style="width: 120px; height: 120px; background: rgba(255,255,255,0.2); backdrop-filter: blur(15px); border: 3px solid rgba(255,255,255,0.3); animation: pulse-glow 3s ease-in-out infinite;">
+                        <i class="fas fa-microscope" style="font-size: 48px;"></i>
+                    </div>
+                </div>
+                
+                <!-- Enhanced Title -->
+                <h1 class="display-3 fw-bold mb-4" style="text-shadow: 0 4px 8px rgba(0,0,0,0.3);">
+                    AI Disease Detection Engine
+                </h1>
+                
+                <!-- Subtitle with Typing Effect -->
+                <p class="lead mb-4" style="font-size: 1.3rem; opacity: 0.95;">Upload a plant leaf image and get instant AI-powered disease diagnosis with treatment recommendations</p>
+                
+                <!-- Feature Highlights -->
+                <div class="row justify-content-center mb-4">
+                    <div class="col-lg-8">
+                        <div class="d-flex flex-wrap justify-content-center gap-3">
+                            <div class="feature-highlight px-4 py-2" style="background: rgba(255,255,255,0.2); border-radius: 25px; backdrop-filter: blur(10px);">
+                                <i class="fas fa-bolt me-2"></i>Instant Analysis
+                            </div>
+                            <div class="feature-highlight px-4 py-2" style="background: rgba(255,255,255,0.2); border-radius: 25px; backdrop-filter: blur(10px);">
+                                <i class="fas fa-chart-line me-2"></i>95% Accuracy
+                            </div>
+                            <div class="feature-highlight px-4 py-2" style="background: rgba(255,255,255,0.2); border-radius: 25px; backdrop-filter: blur(10px);">
+                                <i class="fas fa-leaf me-2"></i>38+ Diseases
+                            </div>
+                            <div class="feature-highlight px-4 py-2" style="background: rgba(255,255,255,0.2); border-radius: 25px; backdrop-filter: blur(10px);">
+                                <i class="fas fa-seedling me-2"></i>15+ Crops
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CTA Button -->
+                <div class="mt-4">
+                    <a href="#upload-section" class="btn btn-light btn-lg px-5 py-3" style="border-radius: 50px; font-weight: 600; box-shadow: 0 8px 25px rgba(0,0,0,0.2); transition: all 0.3s ease;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 12px 35px rgba(0,0,0,0.3)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 25px rgba(0,0,0,0.2)'">
+                        <i class="fas fa-camera me-2"></i>Start Detection Now
+                    </a>
+                </div>
+                
+                <!-- Stats Counter -->
+                <div class="row mt-5">
+                    <div class="col-md-4">
+                        <div class="stat-item">
+                            <h3 class="fw-bold mb-1" style="font-size: 2.5rem;">50K+</h3>
+                            <p class="mb-0 opacity-90">Plants Analyzed</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-item">
+                            <h3 class="fw-bold mb-1" style="font-size: 2.5rem;">95%</h3>
+                            <p class="mb-0 opacity-90">Accuracy Rate</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-item">
+                            <h3 class="fw-bold mb-1" style="font-size: 2.5rem;">10K+</h3>
+                            <p class="mb-0 opacity-90">Farmers Helped</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Detection Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <!-- Information Panel -->
+            <div class="col-lg-6 mb-4">
+                <div class="feature-card h-100">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-info-circle" style="font-size: 48px; color: #667eea;"></i>
+                    </div>
+                    <h3 class="fw-bold text-center mb-4">Why Disease Detection Matters?</h3>
+                    
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-primary">🌱 Early Prevention</h5>
+                        <p class="text-muted">Detect diseases before they spread and cause significant crop damage. Early detection can save up to 80% of your harvest.</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-primary">💰 Economic Impact</h5>
+                        <p class="text-muted">Plant diseases cause billions in agricultural losses annually. Proper identification leads to targeted treatment and cost savings.</p>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h5 class="fw-bold text-primary">🎯 Accurate Treatment</h5>
+                        <p class="text-muted">Without proper diagnosis, treatments can be ineffective and wasteful. Our AI ensures precise identification for optimal care.</p>
+                    </div>
+                    
+                    <div class="alert alert-info">
+                        <i class="fas fa-lightbulb"></i> <strong>Pro Tip:</strong> Take photos in good lighting with the leaf filling most of the frame for best results!
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Upload Panel -->
+            <div class="col-lg-6 mb-4" id="upload-section">
+                <div class="feature-card h-100">
+                    <div class="text-center mb-4">
+                        <i class="fas fa-cloud-upload-alt" style="font-size: 48px; color: #667eea;"></i>
+                    </div>
+                    <h3 class="fw-bold text-center mb-4">Upload Plant Image</h3>
+                    
+                    <form action="/submit" method="POST" enctype="multipart/form-data" id="uploadForm">
+                        <div class="upload-area text-center p-4 mb-4" style="border: 2px dashed #667eea; border-radius: 15px; background: #f8f9ff;">
+                            <input type="file" id="imageInput" name="image" accept="image/*" style="display: none;" required>
+                            <div id="uploadContent">
+                                <i class="fas fa-image" style="font-size: 48px; color: #667eea; margin-bottom: 15px;"></i>
+                                <p class="mb-2"><strong>Click to upload or drag and drop</strong></p>
+                                <p class="text-muted small">Supports: JPG, JPEG, PNG, WebP (Max 10MB)</p>
+                            </div>
+                            <div id="imagePreview" style="display: none;">
+                                <img id="previewImg" style="max-width: 100%; max-height: 200px; border-radius: 10px;">
+                                <p class="mt-2 text-success"><i class="fas fa-check-circle"></i> Image ready for analysis</p>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary-custom btn-lg" id="submitBtn" disabled>
+                                <i class="fas fa-brain"></i> Analyze with AI
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="mt-4">
+                        <h6 class="fw-bold">Supported Plants:</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-success">Apple</span>
+                            <span class="badge bg-success">Tomato</span>
+                            <span class="badge bg-success">Corn</span>
+                            <span class="badge bg-success">Grape</span>
+                            <span class="badge bg-success">Potato</span>
+                            <span class="badge bg-success">Pepper</span>
+                            <span class="badge bg-success">Cherry</span>
+                            <span class="badge bg-success">Peach</span>
+                            <span class="badge bg-success">+10 more</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- How It Works Section -->
+<section class="py-5" style="background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="display-5 fw-bold text-dark">How Our AI Works</h2>
+            <p class="lead text-muted">Advanced machine learning in action</p>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="text-center">
+                    <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                        <i class="fas fa-upload" style="font-size: 24px;"></i>
+                    </div>
+                    <h5 class="fw-bold">Image Upload</h5>
+                    <p class="text-muted small">High-quality image processing and validation</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="text-center">
+                    <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                        <i class="fas fa-search" style="font-size: 24px;"></i>
+                    </div>
+                    <h5 class="fw-bold">Feature Extraction</h5>
+                    <p class="text-muted small">AI identifies key visual patterns and symptoms</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="text-center">
+                    <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                        <i class="fas fa-brain" style="font-size: 24px;"></i>
+                    </div>
+                    <h5 class="fw-bold">AI Analysis</h5>
+                    <p class="text-muted small">Deep learning model classifies the disease</p>
+                </div>
+            </div>
+            
+            <div class="col-lg-3 col-md-6 mb-4">
+                <div class="text-center">
+                    <div class="rounded-circle mx-auto mb-3 d-flex align-items-center justify-content-center" style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                        <i class="fas fa-clipboard-list" style="font-size: 24px;"></i>
+                    </div>
+                    <h5 class="fw-bold">Results & Treatment</h5>
+                    <p class="text-muted small">Detailed diagnosis with treatment recommendations</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tips Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="feature-card">
+                    <h3 class="fw-bold text-center mb-4">📸 Photography Tips for Best Results</h3>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-start">
+                                <i class="fas fa-sun text-warning me-3 mt-1"></i>
+                                <div>
+                                    <h6 class="fw-bold">Good Lighting</h6>
+                                    <p class="text-muted small">Use natural daylight or bright indoor lighting</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-start">
+                                <i class="fas fa-expand text-primary me-3 mt-1"></i>
+                                <div>
+                                    <h6 class="fw-bold">Fill the Frame</h6>
+                                    <p class="text-muted small">Make sure the leaf occupies most of the image</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-start">
+                                <i class="fas fa-focus text-success me-3 mt-1"></i>
+                                <div>
+                                    <h6 class="fw-bold">Sharp Focus</h6>
+                                    <p class="text-muted small">Ensure the image is clear and not blurry</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-start">
+                                <i class="fas fa-palette text-info me-3 mt-1"></i>
+                                <div>
+                                    <h6 class="fw-bold">Plain Background</h6>
+                                    <p class="text-muted small">Use a simple background to highlight the leaf</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const uploadArea = document.querySelector('.upload-area');
+    const imageInput = document.getElementById('imageInput');
+    const uploadContent = document.getElementById('uploadContent');
+    const imagePreview = document.getElementById('imagePreview');
+    const previewImg = document.getElementById('previewImg');
+    const submitBtn = document.getElementById('submitBtn');
+    
+    // Click to upload
+    uploadArea.addEventListener('click', () => imageInput.click());
+    
+    // Drag and drop functionality
+    uploadArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        uploadArea.style.borderColor = '#764ba2';
+        uploadArea.style.backgroundColor = '#f0f0ff';
+    });
+    
+    uploadArea.addEventListener('dragleave', () => {
+        uploadArea.style.borderColor = '#667eea';
+        uploadArea.style.backgroundColor = '#f8f9ff';
+    });
+    
+    uploadArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        uploadArea.style.borderColor = '#667eea';
+        uploadArea.style.backgroundColor = '#f8f9ff';
+        
+        const files = e.dataTransfer.files;
+        if (files.length > 0) {
+            imageInput.files = files;
+            handleImageUpload(files[0]);
+        }
+    });
+    
+    // File input change
+    imageInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+            handleImageUpload(e.target.files[0]);
+        }
+    });
+    
+    function handleImageUpload(file) {
+        // Validate file type
+        if (!file.type.startsWith('image/')) {
+            alert('Please upload an image file');
+            return;
+        }
+        
+        // Validate file size (10MB)
+        if (file.size > 10 * 1024 * 1024) {
+            alert('File size should be less than 10MB');
+            return;
+        }
+        
+        // Show preview
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            previewImg.src = e.target.result;
+            uploadContent.style.display = 'none';
+            imagePreview.style.display = 'block';
+            submitBtn.disabled = false;
+        };
+        reader.readAsDataURL(file);
+    }
+    
+    // Form submission with loading state
+    document.getElementById('uploadForm').addEventListener('submit', function() {
+        submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+        submitBtn.disabled = true;
+    });
+    
+    // Smooth scroll for CTA button
+    document.querySelector('a[href="#upload-section"]').addEventListener('click', function(e) {
+        e.preventDefault();
+        document.getElementById('upload-section').scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+});
+</script>
+
+<style>
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    33% { transform: translateY(-20px) rotate(1deg); }
+    66% { transform: translateY(-10px) rotate(-1deg); }
+}
+
+@keyframes pulse-glow {
+    0%, 100% { 
+        box-shadow: 0 0 20px rgba(255,255,255,0.3);
+        transform: scale(1);
+    }
+    50% { 
+        box-shadow: 0 0 40px rgba(255,255,255,0.5);
+        transform: scale(1.05);
+    }
+}
+
+.feature-highlight {
+    transition: all 0.3s ease;
+}
+
+.feature-highlight:hover {
+    background: rgba(255,255,255,0.3) !important;
+    transform: translateY(-2px);
+}
+
+.stat-item {
+    transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+    transform: translateY(-5px);
+}
+</style>
+
+{% endblock body %}
