@@ -9,7 +9,7 @@ from io import BytesIO
 import random
 
 # Configure Groq AI
-client = Groq(api_key=os.getenv('GROQ_API_KEY', 'GROQ_API_KEY_REMOVED'))
+client = Groq(api_key=os.getenv('GROQ_API_KEY'))
 
 # Load data files
 disease_info = pd.read_csv('disease_info.csv', encoding='cp1252')

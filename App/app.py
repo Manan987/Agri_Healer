@@ -12,7 +12,7 @@ import base64
 from io import BytesIO
 
 # Configure Groq AI
-client = Groq(api_key=os.getenv('GROQ_API_KEY', 'GROQ_API_KEY_REMOVED'))
+client = Groq(api_key=os.getenv('GROQ_API_KEY'))
 
 disease_info = pd.read_csv('disease_info.csv', encoding='cp1252')
 supplement_info = pd.read_csv('supplement_info.csv', encoding='cp1252')
