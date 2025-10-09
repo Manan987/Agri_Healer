@@ -1,6 +1,7 @@
 import os
+from dotenv import load_dotenv
 from flask import Flask, redirect, render_template, request, jsonify
-from PIL import Image
+from PIL import Image, ImageEnhance
 import torchvision.transforms.functional as TF
 import numpy as np
 import torch
@@ -10,6 +11,9 @@ from torchvision import transforms
 from groq import Groq
 import base64
 from io import BytesIO
+from model_loader import load_model
+
+load_dotenv()
 
 # Configure Groq AI
 client = Groq(api_key=os.getenv('GROQ_API_KEY'))
@@ -17,46 +21,76 @@ client = Groq(api_key=os.getenv('GROQ_API_KEY'))
 disease_info = pd.read_csv('disease_info.csv', encoding='cp1252')
 supplement_info = pd.read_csv('supplement_info.csv', encoding='cp1252')
 
-# Load the trained model
-try:
-    model = torch.load('trained_model.pth', map_location=torch.device('cpu'))
-    model.eval()
-except:
-    # Fallback model if trained model not found
-    class TempModel(nn.Module):
-        def __init__(self):
-            super(TempModel, self).__init__()
-            self.conv1 = nn.Conv2d(3, 38, (3, 3))  # 38 classes for plant diseases
-            self.pool = nn.AdaptiveAvgPool2d((1, 1))
-            self.flatten = nn.Flatten()
-            
-        def forward(self, x):
-            x = self.conv1(x)
-            x = self.pool(x)
-            x = self.flatten(x)
-            return x
-    
-    model = TempModel()
-    model.eval()
+# Load the trained model with improved loader
+model, device = load_model('trained_model.pth', num_classes=39)
 
+# Enhanced image preprocessing pipeline
 transform = transforms.Compose([
-    transforms.Resize((224, 224)),
+    transforms.Resize((256, 256)),
+    transforms.CenterCrop(224),
     transforms.ToTensor(),
+    transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225])
 ])
 
-def predict(image_path):
+def preprocess_image(image_path):
+    """
+    Enhanced image preprocessing for better prediction accuracy
+    """
     try:
-        img = Image.open(image_path)
-        img = transform(img)
+        # Open and convert to RGB
+        img = Image.open(image_path).convert('RGB')
         
-        with torch.no_grad():
-            output = model(img.unsqueeze(0))
-            predicted_class = torch.argmax(output, dim=1)
-            
-        return predicted_class.item()
+        # Enhance image quality
+        enhancer = ImageEnhance.Sharpness(img)
+        img = enhancer.enhance(1.5)
+        
+        enhancer = ImageEnhance.Contrast(img)
+        img = enhancer.enhance(1.2)
+        
+        return img
     except Exception as e:
-        print(f"Prediction error: {e}")
-        return 0  # Return default class
+        print(f"Image preprocessing error: {e}")
+        return Image.open(image_path).convert('RGB')
+
+def predict(image_path):
+    """
+    Predict plant disease from image with enhanced accuracy
+    """
+    try:
+        print(f"\n{'='*50}")
+        print(f"Starting prediction for: {image_path}")
+        
+        # Preprocess image
+        img = preprocess_image(image_path)
+        print(f"[OK] Image loaded and preprocessed")
+        
+        # Transform image
+        img_tensor = transform(img).unsqueeze(0).to(device)
+        print(f"[OK] Image transformed to tensor: {img_tensor.shape}")
+        
+        # Predict
+        with torch.no_grad():
+            output = model(img_tensor)
+            probabilities = torch.nn.functional.softmax(output, dim=1)
+            confidence, predicted_class = torch.max(probabilities, 1)
+            
+            predicted_idx = predicted_class.item()
+            confidence_score = confidence.item() * 100
+            
+            print(f"[OK] Prediction complete")
+            print(f"  -> Predicted Class: {predicted_idx}")
+            print(f"  -> Confidence: {confidence_score:.2f}%")
+            print(f"  -> Disease: {disease_info['disease_name'][predicted_idx]}")
+            print(f"{'='*50}\n")
+            
+        return predicted_idx
+        
+    except Exception as e:
+        print(f"[ERROR] Prediction error: {e}")
+        import traceback
+        traceback.print_exc()
+        print(f"{'='*50}\n")
+        return 0
 
 app = Flask(__name__)
 
@@ -92,21 +126,50 @@ def mobile_device_detected_page():
 @app.route('/submit', methods=['GET', 'POST'])
 def submit():
     if request.method == 'POST':
-        image = request.files['image']
-        filename = image.filename
-        file_path = os.path.join('static/uploads', filename)
-        image.save(file_path)
-        print(file_path)
-        pred = predict(file_path)  # Call the predict function here
-        title = disease_info['disease_name'][pred]
-        description = disease_info['description'][pred]
-        prevent = disease_info['Possible Steps'][pred]
-        image_url = disease_info['image_url'][pred]
-        supplement_name = supplement_info['supplement name'][pred]
-        supplement_image_url = supplement_info['supplement image'][pred]
-        supplement_buy_link = supplement_info['buy link'][pred]
-        return render_template('submit.html', title=title, desc=description, prevent=prevent,
-                               image_url=image_url, pred=pred, sname=supplement_name, simage=supplement_image_url, buy_link=supplement_buy_link)
+        try:
+            image = request.files['image']
+            if not image or image.filename == '':
+                return "No image uploaded", 400
+            
+            # Generate unique filename with timestamp
+            import time
+            timestamp = str(int(time.time() * 1000))
+            file_ext = os.path.splitext(image.filename)[1]
+            filename = f"upload_{timestamp}{file_ext}"
+            
+            # Ensure uploads directory exists
+            upload_dir = 'static/uploads'
+            os.makedirs(upload_dir, exist_ok=True)
+            
+            # Save with unique filename
+            file_path = os.path.join(upload_dir, filename)
+            image.save(file_path)
+            print(f"Image saved to: {file_path}")
+            
+            # Predict the disease
+            pred = predict(file_path)
+            
+            # Get disease information
+            title = disease_info['disease_name'][pred]
+            description = disease_info['description'][pred]
+            prevent = disease_info['Possible Steps'][pred]
+            image_url = disease_info['image_url'][pred]
+            supplement_name = supplement_info['supplement name'][pred]
+            supplement_image_url = supplement_info['supplement image'][pred]
+            supplement_buy_link = supplement_info['buy link'][pred]
+            
+            # Pass the uploaded image path to display
+            uploaded_image_path = f"/static/uploads/{filename}"
+            
+            return render_template('submit.html', title=title, desc=description, prevent=prevent,
+                                   image_url=image_url, pred=pred, sname=supplement_name, 
+                                   simage=supplement_image_url, buy_link=supplement_buy_link,
+                                   uploaded_image=uploaded_image_path)
+        except Exception as e:
+            print(f"Error in submit: {e}")
+            import traceback
+            traceback.print_exc()
+            return f"Error processing image: {str(e)}", 500
 
 @app.route('/market', methods=['GET', 'POST'])
 def market():
@@ -195,4 +258,11 @@ def api_chat():
 app = app
 
 if __name__ == '__main__':
+    print("\n" + "="*60)
+    print("AGRI_HEALER - Plant Disease Detection System")
+    print("="*60)
+    print(f"[OK] Model loaded on: {device}")
+    print(f"[OK] Total disease classes: 39")
+    print(f"[OK] Server starting on: http://localhost:5001")
+    print("="*60 + "\n")
     app.run(debug=True, port=5001)
